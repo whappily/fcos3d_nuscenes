@@ -1,0 +1,226 @@
+FCOS3D nuScenes mini input bit-flip attack evaluation
+timestamp: 2026-05-13T18:14:14
+config: /home/wkx/work/cv/fcos3d_nuscenes/code/mmdetection3d-main/configs/fcos3d/fcos3d_r101-caffe-dcn_fpn_head-gn_8xb2-1x_nus-mono3d_finetune.py
+checkpoint: /home/wkx/work/cv/fcos3d_nuscenes/checkpoints/fcos3d_r101_caffe_fpn_gn-head_dcn_2x8_1x_nus-mono3d_finetune_20210717_095645-8d806dc2.pth
+data_root: /home/wkx/work/cv/fcos3d_nuscenes/datasets/nuscenes_mini
+work_dir: /home/wkx/work/cv/fcos3d_nuscenes/work_dirs/fcos3d_nuscenes_mini_input_bitflip
+clean_metrics_txt: /home/wkx/work/cv/fcos3d_nuscenes/fcos3d_nuscenes_mini_metrics.txt
+input_images_dir: /home/wkx/work/cv/fcos3d_nuscenes/attack_input_bitflip/input_images
+output_images_dir: /home/wkx/work/cv/fcos3d_nuscenes/work_dirs/fcos3d_nuscenes_mini_input_bitflip/20260513_181002/output_images
+
+attack:
+flip_pattern: per_pixel
+flips_per_image: 5000
+bit_mode: random
+seed: 0
+save_limit: 500
+
+clean_vs_attack_summary:
+metric	clean	attack	delta(attack-clean)	relative_change
+NDS	0.330573	0.156280	-0.174293	-52.72%
+mAP	0.307631	0.098148	-0.209483	-68.09%
+mATE	0.779300	0.852600	+0.073300	+9.41%
+mASE	0.462600	0.570700	+0.108100	+23.37%
+mAOE	0.695200	0.921300	+0.226100	+32.52%
+mAVE	1.150300	1.212000	+0.061700	+5.36%
+mAAE	0.295400	0.583300	+0.287900	+97.46%
+
+metrics:
+NuScenes metric/pred_instances_3d_NuScenes/NDS: 0.156280
+NuScenes metric/pred_instances_3d_NuScenes/mAP: 0.098148
+NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_0.5: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_1.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_2.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_4.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/barrier_attr_err: nan
+NuScenes metric/pred_instances_3d_NuScenes/barrier_orient_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/barrier_scale_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/barrier_trans_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/barrier_vel_err: nan
+NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_0.5: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_1.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_2.0: 0.003700
+NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_4.0: 0.007200
+NuScenes metric/pred_instances_3d_NuScenes/bicycle_attr_err: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/bicycle_orient_err: 1.530700
+NuScenes metric/pred_instances_3d_NuScenes/bicycle_scale_err: 0.236300
+NuScenes metric/pred_instances_3d_NuScenes/bicycle_trans_err: 0.880800
+NuScenes metric/pred_instances_3d_NuScenes/bicycle_vel_err: 3.916300
+NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_0.5: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_1.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_2.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_4.0: 0.003600
+NuScenes metric/pred_instances_3d_NuScenes/bus_attr_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/bus_orient_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/bus_scale_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/bus_trans_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/bus_vel_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_0.5: 0.016300
+NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_1.0: 0.125000
+NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_2.0: 0.294700
+NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_4.0: 0.537200
+NuScenes metric/pred_instances_3d_NuScenes/car_attr_err: 0.469000
+NuScenes metric/pred_instances_3d_NuScenes/car_orient_err: 0.309000
+NuScenes metric/pred_instances_3d_NuScenes/car_scale_err: 0.181200
+NuScenes metric/pred_instances_3d_NuScenes/car_trans_err: 0.698900
+NuScenes metric/pred_instances_3d_NuScenes/car_vel_err: 0.866800
+NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_0.5: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_1.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_2.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_4.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_attr_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_orient_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_scale_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_trans_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_vel_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/mAAE: 0.583300
+NuScenes metric/pred_instances_3d_NuScenes/mAOE: 0.921300
+NuScenes metric/pred_instances_3d_NuScenes/mASE: 0.570700
+NuScenes metric/pred_instances_3d_NuScenes/mATE: 0.852600
+NuScenes metric/pred_instances_3d_NuScenes/mAVE: 1.212000
+NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_0.5: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_1.0: 0.005600
+NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_2.0: 0.046600
+NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_4.0: 0.091900
+NuScenes metric/pred_instances_3d_NuScenes/motorcycle_attr_err: 0.373100
+NuScenes metric/pred_instances_3d_NuScenes/motorcycle_orient_err: 1.193200
+NuScenes metric/pred_instances_3d_NuScenes/motorcycle_scale_err: 0.472200
+NuScenes metric/pred_instances_3d_NuScenes/motorcycle_trans_err: 0.819400
+NuScenes metric/pred_instances_3d_NuScenes/motorcycle_vel_err: 0.566000
+NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_0.5: 0.013700
+NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_1.0: 0.087200
+NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_2.0: 0.205000
+NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_4.0: 0.365300
+NuScenes metric/pred_instances_3d_NuScenes/pedestrian_attr_err: 0.133900
+NuScenes metric/pred_instances_3d_NuScenes/pedestrian_orient_err: 1.080800
+NuScenes metric/pred_instances_3d_NuScenes/pedestrian_scale_err: 0.310200
+NuScenes metric/pred_instances_3d_NuScenes/pedestrian_trans_err: 0.781500
+NuScenes metric/pred_instances_3d_NuScenes/pedestrian_vel_err: 0.914800
+NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_0.5: 0.257800
+NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_1.0: 0.374200
+NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_2.0: 0.388100
+NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_4.0: 0.388100
+NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_attr_err: nan
+NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_orient_err: nan
+NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_scale_err: 0.298600
+NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_trans_err: 0.419000
+NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_vel_err: nan
+NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_0.5: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_1.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_2.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_4.0: 0.000000
+NuScenes metric/pred_instances_3d_NuScenes/trailer_attr_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/trailer_orient_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/trailer_scale_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/trailer_trans_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/trailer_vel_err: 1.000000
+NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_0.5: 0.000300
+NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_1.0: 0.039300
+NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_2.0: 0.240200
+NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_4.0: 0.435000
+NuScenes metric/pred_instances_3d_NuScenes/truck_attr_err: 0.690200
+NuScenes metric/pred_instances_3d_NuScenes/truck_orient_err: 0.178200
+NuScenes metric/pred_instances_3d_NuScenes/truck_scale_err: 0.208500
+NuScenes metric/pred_instances_3d_NuScenes/truck_trans_err: 0.926900
+NuScenes metric/pred_instances_3d_NuScenes/truck_vel_err: 0.432400
+
+metrics_json:
+{
+  "NuScenes metric/pred_instances_3d_NuScenes/NDS": 0.15628020599776163,
+  "NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_0.5": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_1.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_2.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_4.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/barrier_attr_err": NaN,
+  "NuScenes metric/pred_instances_3d_NuScenes/barrier_orient_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/barrier_scale_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/barrier_trans_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/barrier_vel_err": NaN,
+  "NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_0.5": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_1.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_2.0": 0.0037,
+  "NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_4.0": 0.0072,
+  "NuScenes metric/pred_instances_3d_NuScenes/bicycle_attr_err": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/bicycle_orient_err": 1.5307,
+  "NuScenes metric/pred_instances_3d_NuScenes/bicycle_scale_err": 0.2363,
+  "NuScenes metric/pred_instances_3d_NuScenes/bicycle_trans_err": 0.8808,
+  "NuScenes metric/pred_instances_3d_NuScenes/bicycle_vel_err": 3.9163,
+  "NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_0.5": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_1.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_2.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_4.0": 0.0036,
+  "NuScenes metric/pred_instances_3d_NuScenes/bus_attr_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/bus_orient_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/bus_scale_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/bus_trans_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/bus_vel_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_0.5": 0.0163,
+  "NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_1.0": 0.125,
+  "NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_2.0": 0.2947,
+  "NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_4.0": 0.5372,
+  "NuScenes metric/pred_instances_3d_NuScenes/car_attr_err": 0.469,
+  "NuScenes metric/pred_instances_3d_NuScenes/car_orient_err": 0.309,
+  "NuScenes metric/pred_instances_3d_NuScenes/car_scale_err": 0.1812,
+  "NuScenes metric/pred_instances_3d_NuScenes/car_trans_err": 0.6989,
+  "NuScenes metric/pred_instances_3d_NuScenes/car_vel_err": 0.8668,
+  "NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_0.5": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_1.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_2.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_4.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_attr_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_orient_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_scale_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_trans_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_vel_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/mAAE": 0.5833,
+  "NuScenes metric/pred_instances_3d_NuScenes/mAOE": 0.9213,
+  "NuScenes metric/pred_instances_3d_NuScenes/mAP": 0.09814848466162747,
+  "NuScenes metric/pred_instances_3d_NuScenes/mASE": 0.5707,
+  "NuScenes metric/pred_instances_3d_NuScenes/mATE": 0.8526,
+  "NuScenes metric/pred_instances_3d_NuScenes/mAVE": 1.212,
+  "NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_0.5": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_1.0": 0.0056,
+  "NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_2.0": 0.0466,
+  "NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_4.0": 0.0919,
+  "NuScenes metric/pred_instances_3d_NuScenes/motorcycle_attr_err": 0.3731,
+  "NuScenes metric/pred_instances_3d_NuScenes/motorcycle_orient_err": 1.1932,
+  "NuScenes metric/pred_instances_3d_NuScenes/motorcycle_scale_err": 0.4722,
+  "NuScenes metric/pred_instances_3d_NuScenes/motorcycle_trans_err": 0.8194,
+  "NuScenes metric/pred_instances_3d_NuScenes/motorcycle_vel_err": 0.566,
+  "NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_0.5": 0.0137,
+  "NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_1.0": 0.0872,
+  "NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_2.0": 0.205,
+  "NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_4.0": 0.3653,
+  "NuScenes metric/pred_instances_3d_NuScenes/pedestrian_attr_err": 0.1339,
+  "NuScenes metric/pred_instances_3d_NuScenes/pedestrian_orient_err": 1.0808,
+  "NuScenes metric/pred_instances_3d_NuScenes/pedestrian_scale_err": 0.3102,
+  "NuScenes metric/pred_instances_3d_NuScenes/pedestrian_trans_err": 0.7815,
+  "NuScenes metric/pred_instances_3d_NuScenes/pedestrian_vel_err": 0.9148,
+  "NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_0.5": 0.2578,
+  "NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_1.0": 0.3742,
+  "NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_2.0": 0.3881,
+  "NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_4.0": 0.3881,
+  "NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_attr_err": NaN,
+  "NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_orient_err": NaN,
+  "NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_scale_err": 0.2986,
+  "NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_trans_err": 0.419,
+  "NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_vel_err": NaN,
+  "NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_0.5": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_1.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_2.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_4.0": 0.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/trailer_attr_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/trailer_orient_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/trailer_scale_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/trailer_trans_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/trailer_vel_err": 1.0,
+  "NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_0.5": 0.0003,
+  "NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_1.0": 0.0393,
+  "NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_2.0": 0.2402,
+  "NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_4.0": 0.435,
+  "NuScenes metric/pred_instances_3d_NuScenes/truck_attr_err": 0.6902,
+  "NuScenes metric/pred_instances_3d_NuScenes/truck_orient_err": 0.1782,
+  "NuScenes metric/pred_instances_3d_NuScenes/truck_scale_err": 0.2085,
+  "NuScenes metric/pred_instances_3d_NuScenes/truck_trans_err": 0.9269,
+  "NuScenes metric/pred_instances_3d_NuScenes/truck_vel_err": 0.4324
+}

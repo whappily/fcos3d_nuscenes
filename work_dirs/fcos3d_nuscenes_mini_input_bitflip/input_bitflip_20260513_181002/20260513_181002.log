@@ -1,0 +1,607 @@
+2026/05/13 18:10:02 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: linux
+    Python: 3.12.11 | packaged by Anaconda, Inc. | (main, Jun  5 2025, 13:09:17) [GCC 11.2.0]
+    CUDA available: True
+    MUSA available: False
+    numpy_random_seed: 177818357
+    GPU 0: NVIDIA GeForce RTX 5090
+    CUDA_HOME: /usr/local/cuda
+    NVCC: Cuda compilation tools, release 12.8, V12.8.61
+    GCC: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0
+    PyTorch: 2.9.1+cu128
+    PyTorch compiling details: PyTorch built with:
+  - GCC 13.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.7.1 (Git Hash 8d263e693366ef8db40acc569cc7d8edf644556d)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX512
+  - CUDA Runtime 12.8
+  - NVCC architecture flags: -gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_100,code=sm_100;-gencode;arch=compute_120,code=sm_120
+  - CuDNN 91.0.2  (built against CUDA 12.9)
+    - Built with CuDNN 90.8
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=5811a8d7da873dd699ff6687092c225caffcf1bb, CUDA_VERSION=12.8, CUDNN_VERSION=9.8.0, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.9.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, 
+
+    TorchVision: 0.24.1+cu128
+    OpenCV: 4.10.0
+    MMEngine: 0.10.7
+
+Runtime environment:
+    cudnn_benchmark: False
+    mp_cfg: {'mp_start_method': 'fork', 'opencv_num_threads': 0}
+    dist_cfg: {'backend': 'nccl'}
+    seed: 177818357
+    Distributed launcher: none
+    Distributed training: False
+    GPU number: 1
+------------------------------------------------------------
+
+2026/05/13 18:10:03 - mmengine - INFO - Config:
+auto_scale_lr = dict(base_batch_size=16, enable=False)
+backend_args = None
+class_names = [
+    'car',
+    'truck',
+    'trailer',
+    'bus',
+    'construction_vehicle',
+    'bicycle',
+    'motorcycle',
+    'pedestrian',
+    'traffic_cone',
+    'barrier',
+]
+data_root = 'data/nuscenes/'
+dataset_type = 'NuScenesDataset'
+default_hooks = dict(
+    checkpoint=dict(interval=-1, type='CheckpointHook'),
+    logger=dict(interval=50, type='LoggerHook'),
+    param_scheduler=dict(type='ParamSchedulerHook'),
+    sampler_seed=dict(type='DistSamplerSeedHook'),
+    timer=dict(type='IterTimerHook'),
+    visualization=dict(
+        draw=True,
+        draw_gt=False,
+        draw_pred=True,
+        interval=1,
+        score_thr=0.3,
+        test_out_dir='output_images',
+        type='Det3DVisualizationHook',
+        vis_task='mono_det'))
+default_scope = 'mmdet3d'
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+input_modality = dict(use_camera=True, use_lidar=False)
+launcher = 'none'
+load_from = '/home/wkx/work/cv/3D/fcos3d_r101_caffe_fpn_gn-head_dcn_2x8_1x_nus-mono3d_finetune_20210717_095645-8d806dc2.pth'
+log_level = 'INFO'
+log_processor = dict(by_epoch=True, type='LogProcessor', window_size=50)
+metainfo = dict(classes=[
+    'car',
+    'truck',
+    'trailer',
+    'bus',
+    'construction_vehicle',
+    'bicycle',
+    'motorcycle',
+    'pedestrian',
+    'traffic_cone',
+    'barrier',
+])
+model = dict(
+    backbone=dict(
+        dcn=dict(deform_groups=1, fallback_on_stride=False, type='DCNv2'),
+        depth=101,
+        frozen_stages=1,
+        init_cfg=dict(
+            checkpoint='open-mmlab://detectron2/resnet101_caffe',
+            type='Pretrained'),
+        norm_cfg=dict(requires_grad=False, type='BN'),
+        norm_eval=True,
+        num_stages=4,
+        out_indices=(
+            0,
+            1,
+            2,
+            3,
+        ),
+        stage_with_dcn=(
+            False,
+            False,
+            True,
+            True,
+        ),
+        style='caffe',
+        type='mmdet.ResNet'),
+    bbox_head=dict(
+        attr_branch=(256, ),
+        bbox_coder=dict(code_size=9, type='FCOS3DBBoxCoder'),
+        center_sampling=True,
+        centerness_on_reg=True,
+        cls_branch=(256, ),
+        conv_bias=True,
+        dcn_on_last_conv=True,
+        diff_rad_by_sin=True,
+        dir_branch=(256, ),
+        dir_limit_offset=0,
+        dir_offset=0.7854,
+        feat_channels=256,
+        group_reg_dims=(
+            2,
+            1,
+            3,
+            1,
+            2,
+        ),
+        in_channels=256,
+        loss_attr=dict(
+            loss_weight=1.0, type='mmdet.CrossEntropyLoss', use_sigmoid=False),
+        loss_bbox=dict(
+            beta=0.1111111111111111,
+            loss_weight=1.0,
+            type='mmdet.SmoothL1Loss'),
+        loss_centerness=dict(
+            loss_weight=1.0, type='mmdet.CrossEntropyLoss', use_sigmoid=True),
+        loss_cls=dict(
+            alpha=0.25,
+            gamma=2.0,
+            loss_weight=1.0,
+            type='mmdet.FocalLoss',
+            use_sigmoid=True),
+        loss_dir=dict(
+            loss_weight=1.0, type='mmdet.CrossEntropyLoss', use_sigmoid=False),
+        norm_on_bbox=True,
+        num_classes=10,
+        pred_attrs=True,
+        pred_velo=True,
+        reg_branch=(
+            (256, ),
+            (256, ),
+            (256, ),
+            (256, ),
+            (),
+        ),
+        stacked_convs=2,
+        strides=[
+            8,
+            16,
+            32,
+            64,
+            128,
+        ],
+        type='FCOSMono3DHead',
+        use_direction_classifier=True),
+    data_preprocessor=dict(
+        bgr_to_rgb=False,
+        mean=[
+            103.53,
+            116.28,
+            123.675,
+        ],
+        pad_size_divisor=32,
+        std=[
+            1.0,
+            1.0,
+            1.0,
+        ],
+        type='Det3DDataPreprocessor'),
+    neck=dict(
+        add_extra_convs='on_output',
+        in_channels=[
+            256,
+            512,
+            1024,
+            2048,
+        ],
+        num_outs=5,
+        out_channels=256,
+        relu_before_extra_convs=True,
+        start_level=1,
+        type='mmdet.FPN'),
+    test_cfg=dict(
+        max_per_img=200,
+        min_bbox_size=0,
+        nms_across_levels=False,
+        nms_pre=1000,
+        nms_thr=0.8,
+        score_thr=0.05,
+        use_rotate_nms=True),
+    train_cfg=dict(
+        allowed_border=0,
+        code_weight=[
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.05,
+            0.05,
+        ],
+        debug=False,
+        pos_weight=-1),
+    type='FCOSMono3D')
+optim_wrapper = dict(
+    clip_grad=dict(max_norm=35, norm_type=2),
+    optimizer=dict(lr=0.001, momentum=0.9, type='SGD', weight_decay=0.0001),
+    paramwise_cfg=dict(bias_decay_mult=0.0, bias_lr_mult=2.0),
+    type='OptimWrapper')
+param_scheduler = [
+    dict(
+        begin=0,
+        by_epoch=False,
+        end=500,
+        start_factor=0.3333333333333333,
+        type='LinearLR'),
+    dict(
+        begin=0,
+        by_epoch=True,
+        end=12,
+        gamma=0.1,
+        milestones=[
+            8,
+            11,
+        ],
+        type='MultiStepLR'),
+]
+resume = False
+test_cfg = dict(type='TestLoop')
+test_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file='nuscenes_infos_val.pkl',
+        backend_args=None,
+        box_type_3d='Camera',
+        data_prefix=dict(
+            CAM_BACK='samples/CAM_BACK',
+            CAM_BACK_LEFT='samples/CAM_BACK_LEFT',
+            CAM_BACK_RIGHT='samples/CAM_BACK_RIGHT',
+            CAM_FRONT='samples/CAM_FRONT',
+            CAM_FRONT_LEFT='samples/CAM_FRONT_LEFT',
+            CAM_FRONT_RIGHT='samples/CAM_FRONT_RIGHT',
+            pts=''),
+        data_root='/home/wkx/work/cv/3D',
+        load_type='mv_image_based',
+        metainfo=dict(
+            classes=[
+                'car',
+                'truck',
+                'trailer',
+                'bus',
+                'construction_vehicle',
+                'bicycle',
+                'motorcycle',
+                'pedestrian',
+                'traffic_cone',
+                'barrier',
+            ],
+            version='v1.0-mini'),
+        modality=dict(use_camera=True, use_lidar=False),
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFileMono3D'),
+            dict(
+                bit_mode='random',
+                flip_pattern='per_pixel',
+                flips_per_image=5000,
+                output_dir=
+                '/home/wkx/work/cv/3D/attack_input_bitflip/input_images',
+                save_limit=500,
+                seed=0,
+                type='InputBitFlipAttack3D'),
+            dict(scale_factor=1.0, type='mmdet.Resize'),
+            dict(keys=[
+                'img',
+            ], type='Pack3DDetInputs'),
+        ],
+        test_mode=True,
+        type='NuScenesDataset',
+        use_valid_flag=True),
+    drop_last=False,
+    num_workers=2,
+    persistent_workers=True,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+test_evaluator = dict(
+    ann_file='/home/wkx/work/cv/3D/nuscenes_infos_val.pkl',
+    backend_args=None,
+    data_root='/home/wkx/work/cv/3D',
+    jsonfile_prefix=
+    '/home/wkx/work/cv/3D/work_dirs/fcos3d_nuscenes_mini_input_bitflip/nuscenes_eval',
+    metric='bbox',
+    modality=dict(use_camera=True, use_lidar=False),
+    type='NuScenesMetric')
+test_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFileMono3D'),
+    dict(scale_factor=1.0, type='mmdet.Resize'),
+    dict(keys=[
+        'img',
+    ], type='Pack3DDetInputs'),
+]
+train_cfg = dict(max_epochs=12, type='EpochBasedTrainLoop', val_interval=1)
+train_dataloader = dict(
+    batch_size=2,
+    dataset=dict(
+        ann_file='nuscenes_infos_train.pkl',
+        backend_args=None,
+        box_type_3d='Camera',
+        data_prefix=dict(
+            CAM_BACK='samples/CAM_BACK',
+            CAM_BACK_LEFT='samples/CAM_BACK_LEFT',
+            CAM_BACK_RIGHT='samples/CAM_BACK_RIGHT',
+            CAM_FRONT='samples/CAM_FRONT',
+            CAM_FRONT_LEFT='samples/CAM_FRONT_LEFT',
+            CAM_FRONT_RIGHT='samples/CAM_FRONT_RIGHT',
+            pts=''),
+        data_root='data/nuscenes/',
+        load_type='mv_image_based',
+        metainfo=dict(classes=[
+            'car',
+            'truck',
+            'trailer',
+            'bus',
+            'construction_vehicle',
+            'bicycle',
+            'motorcycle',
+            'pedestrian',
+            'traffic_cone',
+            'barrier',
+        ]),
+        modality=dict(use_camera=True, use_lidar=False),
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFileMono3D'),
+            dict(
+                type='LoadAnnotations3D',
+                with_attr_label=True,
+                with_bbox=True,
+                with_bbox_3d=True,
+                with_bbox_depth=True,
+                with_label=True,
+                with_label_3d=True),
+            dict(keep_ratio=True, scale=(
+                1600,
+                900,
+            ), type='mmdet.Resize'),
+            dict(flip_ratio_bev_horizontal=0.5, type='RandomFlip3D'),
+            dict(
+                keys=[
+                    'img',
+                    'gt_bboxes',
+                    'gt_bboxes_labels',
+                    'attr_labels',
+                    'gt_bboxes_3d',
+                    'gt_labels_3d',
+                    'centers_2d',
+                    'depths',
+                ],
+                type='Pack3DDetInputs'),
+        ],
+        test_mode=False,
+        type='NuScenesDataset',
+        use_valid_flag=True),
+    num_workers=2,
+    persistent_workers=True,
+    sampler=dict(shuffle=True, type='DefaultSampler'))
+train_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFileMono3D'),
+    dict(
+        type='LoadAnnotations3D',
+        with_attr_label=True,
+        with_bbox=True,
+        with_bbox_3d=True,
+        with_bbox_depth=True,
+        with_label=True,
+        with_label_3d=True),
+    dict(keep_ratio=True, scale=(
+        1600,
+        900,
+    ), type='mmdet.Resize'),
+    dict(flip_ratio_bev_horizontal=0.5, type='RandomFlip3D'),
+    dict(
+        keys=[
+            'img',
+            'gt_bboxes',
+            'gt_bboxes_labels',
+            'attr_labels',
+            'gt_bboxes_3d',
+            'gt_labels_3d',
+            'centers_2d',
+            'depths',
+        ],
+        type='Pack3DDetInputs'),
+]
+val_cfg = dict(type='ValLoop')
+val_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file='nuscenes_infos_val.pkl',
+        backend_args=None,
+        box_type_3d='Camera',
+        data_prefix=dict(
+            CAM_BACK='samples/CAM_BACK',
+            CAM_BACK_LEFT='samples/CAM_BACK_LEFT',
+            CAM_BACK_RIGHT='samples/CAM_BACK_RIGHT',
+            CAM_FRONT='samples/CAM_FRONT',
+            CAM_FRONT_LEFT='samples/CAM_FRONT_LEFT',
+            CAM_FRONT_RIGHT='samples/CAM_FRONT_RIGHT',
+            pts=''),
+        data_root='/home/wkx/work/cv/3D',
+        load_type='mv_image_based',
+        metainfo=dict(
+            classes=[
+                'car',
+                'truck',
+                'trailer',
+                'bus',
+                'construction_vehicle',
+                'bicycle',
+                'motorcycle',
+                'pedestrian',
+                'traffic_cone',
+                'barrier',
+            ],
+            version='v1.0-mini'),
+        modality=dict(use_camera=True, use_lidar=False),
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFileMono3D'),
+            dict(
+                bit_mode='random',
+                flip_pattern='per_pixel',
+                flips_per_image=5000,
+                output_dir=
+                '/home/wkx/work/cv/3D/attack_input_bitflip/input_images',
+                save_limit=500,
+                seed=0,
+                type='InputBitFlipAttack3D'),
+            dict(scale_factor=1.0, type='mmdet.Resize'),
+            dict(keys=[
+                'img',
+            ], type='Pack3DDetInputs'),
+        ],
+        test_mode=True,
+        type='NuScenesDataset',
+        use_valid_flag=True),
+    drop_last=False,
+    num_workers=2,
+    persistent_workers=True,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+val_evaluator = dict(
+    ann_file='/home/wkx/work/cv/3D/nuscenes_infos_val.pkl',
+    backend_args=None,
+    data_root='/home/wkx/work/cv/3D',
+    jsonfile_prefix=
+    '/home/wkx/work/cv/3D/work_dirs/fcos3d_nuscenes_mini_input_bitflip/nuscenes_eval',
+    metric='bbox',
+    modality=dict(use_camera=True, use_lidar=False),
+    type='NuScenesMetric')
+vis_backends = [
+    dict(type='LocalVisBackend'),
+]
+visualizer = dict(
+    name='visualizer',
+    type='Det3DLocalVisualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+work_dir = '/home/wkx/work/cv/3D/work_dirs/fcos3d_nuscenes_mini_input_bitflip'
+
+2026/05/13 18:10:06 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+2026/05/13 18:10:06 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) Det3DVisualizationHook             
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) Det3DVisualizationHook             
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+2026/05/13 18:10:06 - mmengine - WARNING - v1.0-mini is not a meta file, simply parsed as meta information
+2026/05/13 18:10:08 - mmengine - INFO - ------------------------------
+2026/05/13 18:10:08 - mmengine - INFO - The length of test dataset: 486
+2026/05/13 18:10:08 - mmengine - INFO - The number of instances per category in the dataset:
++----------------------+--------+
+| category             | number |
++----------------------+--------+
+| car                  | 3292   |
+| truck                | 163    |
+| trailer              | 0      |
+| bus                  | 57     |
+| construction_vehicle | 0      |
+| bicycle              | 62     |
+| motorcycle           | 291    |
+| pedestrian           | 1529   |
+| traffic_cone         | 47     |
+| barrier              | 0      |
++----------------------+--------+
+2026/05/13 18:10:09 - mmengine - INFO - Load checkpoint from /home/wkx/work/cv/3D/fcos3d_r101_caffe_fpn_gn-head_dcn_2x8_1x_nus-mono3d_finetune_20210717_095645-8d806dc2.pth
+2026/05/13 18:10:32 - mmengine - INFO - Epoch(test) [ 50/486]    eta: 0:03:17  time: 0.4534  data_time: 0.2813  memory: 569  
+2026/05/13 18:10:53 - mmengine - INFO - Epoch(test) [100/486]    eta: 0:02:52  time: 0.4429  data_time: 0.3046  memory: 569  
+2026/05/13 18:11:15 - mmengine - INFO - Epoch(test) [150/486]    eta: 0:02:27  time: 0.4190  data_time: 0.2745  memory: 569  
+2026/05/13 18:11:41 - mmengine - INFO - Epoch(test) [200/486]    eta: 0:02:11  time: 0.5182  data_time: 0.3543  memory: 569  
+2026/05/13 18:12:03 - mmengine - INFO - Epoch(test) [250/486]    eta: 0:01:47  time: 0.4485  data_time: 0.2889  memory: 569  
+2026/05/13 18:12:23 - mmengine - INFO - Epoch(test) [300/486]    eta: 0:01:23  time: 0.4049  data_time: 0.2422  memory: 569  
+2026/05/13 18:12:45 - mmengine - INFO - Epoch(test) [350/486]    eta: 0:01:00  time: 0.4408  data_time: 0.2984  memory: 569  
+2026/05/13 18:13:07 - mmengine - INFO - Epoch(test) [400/486]    eta: 0:00:38  time: 0.4280  data_time: 0.2937  memory: 569  
+2026/05/13 18:13:29 - mmengine - INFO - Epoch(test) [450/486]    eta: 0:00:15  time: 0.4422  data_time: 0.2938  memory: 569  
+2026/05/13 18:14:14 - mmengine - INFO - Epoch(test) [486/486]    NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_0.5: 0.0163  NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_1.0: 0.1250  NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_2.0: 0.2947  NuScenes metric/pred_instances_3d_NuScenes/car_AP_dist_4.0: 0.5372  NuScenes metric/pred_instances_3d_NuScenes/car_trans_err: 0.6989  NuScenes metric/pred_instances_3d_NuScenes/car_scale_err: 0.1812  NuScenes metric/pred_instances_3d_NuScenes/car_orient_err: 0.3090  NuScenes metric/pred_instances_3d_NuScenes/car_vel_err: 0.8668  NuScenes metric/pred_instances_3d_NuScenes/car_attr_err: 0.4690  NuScenes metric/pred_instances_3d_NuScenes/mATE: 0.8526  NuScenes metric/pred_instances_3d_NuScenes/mASE: 0.5707  NuScenes metric/pred_instances_3d_NuScenes/mAOE: 0.9213  NuScenes metric/pred_instances_3d_NuScenes/mAVE: 1.2120  NuScenes metric/pred_instances_3d_NuScenes/mAAE: 0.5833  NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_0.5: 0.0003  NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_1.0: 0.0393  NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_2.0: 0.2402  NuScenes metric/pred_instances_3d_NuScenes/truck_AP_dist_4.0: 0.4350  NuScenes metric/pred_instances_3d_NuScenes/truck_trans_err: 0.9269  NuScenes metric/pred_instances_3d_NuScenes/truck_scale_err: 0.2085  NuScenes metric/pred_instances_3d_NuScenes/truck_orient_err: 0.1782  NuScenes metric/pred_instances_3d_NuScenes/truck_vel_err: 0.4324  NuScenes metric/pred_instances_3d_NuScenes/truck_attr_err: 0.6902  NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_0.5: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_1.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_2.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/trailer_AP_dist_4.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/trailer_trans_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/trailer_scale_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/trailer_orient_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/trailer_vel_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/trailer_attr_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_0.5: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_1.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_2.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/bus_AP_dist_4.0: 0.0036  NuScenes metric/pred_instances_3d_NuScenes/bus_trans_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/bus_scale_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/bus_orient_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/bus_vel_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/bus_attr_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_0.5: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_1.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_2.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_AP_dist_4.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_trans_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_scale_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_orient_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_vel_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/construction_vehicle_attr_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_0.5: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_1.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_2.0: 0.0037  NuScenes metric/pred_instances_3d_NuScenes/bicycle_AP_dist_4.0: 0.0072  NuScenes metric/pred_instances_3d_NuScenes/bicycle_trans_err: 0.8808  NuScenes metric/pred_instances_3d_NuScenes/bicycle_scale_err: 0.2363  NuScenes metric/pred_instances_3d_NuScenes/bicycle_orient_err: 1.5307  NuScenes metric/pred_instances_3d_NuScenes/bicycle_vel_err: 3.9163  NuScenes metric/pred_instances_3d_NuScenes/bicycle_attr_err: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_0.5: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_1.0: 0.0056  NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_2.0: 0.0466  NuScenes metric/pred_instances_3d_NuScenes/motorcycle_AP_dist_4.0: 0.0919  NuScenes metric/pred_instances_3d_NuScenes/motorcycle_trans_err: 0.8194  NuScenes metric/pred_instances_3d_NuScenes/motorcycle_scale_err: 0.4722  NuScenes metric/pred_instances_3d_NuScenes/motorcycle_orient_err: 1.1932  NuScenes metric/pred_instances_3d_NuScenes/motorcycle_vel_err: 0.5660  NuScenes metric/pred_instances_3d_NuScenes/motorcycle_attr_err: 0.3731  NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_0.5: 0.0137  NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_1.0: 0.0872  NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_2.0: 0.2050  NuScenes metric/pred_instances_3d_NuScenes/pedestrian_AP_dist_4.0: 0.3653  NuScenes metric/pred_instances_3d_NuScenes/pedestrian_trans_err: 0.7815  NuScenes metric/pred_instances_3d_NuScenes/pedestrian_scale_err: 0.3102  NuScenes metric/pred_instances_3d_NuScenes/pedestrian_orient_err: 1.0808  NuScenes metric/pred_instances_3d_NuScenes/pedestrian_vel_err: 0.9148  NuScenes metric/pred_instances_3d_NuScenes/pedestrian_attr_err: 0.1339  NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_0.5: 0.2578  NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_1.0: 0.3742  NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_2.0: 0.3881  NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_AP_dist_4.0: 0.3881  NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_trans_err: 0.4190  NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_scale_err: 0.2986  NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_orient_err: nan  NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_vel_err: nan  NuScenes metric/pred_instances_3d_NuScenes/traffic_cone_attr_err: nan  NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_0.5: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_1.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_2.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/barrier_AP_dist_4.0: 0.0000  NuScenes metric/pred_instances_3d_NuScenes/barrier_trans_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/barrier_scale_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/barrier_orient_err: 1.0000  NuScenes metric/pred_instances_3d_NuScenes/barrier_vel_err: nan  NuScenes metric/pred_instances_3d_NuScenes/barrier_attr_err: nan  NuScenes metric/pred_instances_3d_NuScenes/NDS: 0.1563  NuScenes metric/pred_instances_3d_NuScenes/mAP: 0.0981  data_time: 0.2885  time: 0.4396

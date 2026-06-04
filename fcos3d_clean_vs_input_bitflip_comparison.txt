@@ -1,0 +1,37 @@
+FCOS3D nuScenes mini clean vs input bit-flip comparison
+
+Clean evaluation:
+timestamp: 2026-05-13T17:56:29
+metrics_txt: /home/wkx/work/cv/fcos3d_nuscenes/fcos3d_nuscenes_mini_metrics.txt
+
+Input bit-flip attack evaluation:
+timestamp: 2026-05-13T18:14:14
+metrics_txt: /home/wkx/work/cv/fcos3d_nuscenes/attack_input_bitflip/input_bitflip_metrics.txt
+
+Model/config:
+config: /home/wkx/work/cv/fcos3d_nuscenes/code/mmdetection3d-main/configs/fcos3d/fcos3d_r101-caffe-dcn_fpn_head-gn_8xb2-1x_nus-mono3d_finetune.py
+checkpoint: /home/wkx/work/cv/fcos3d_nuscenes/checkpoints/fcos3d_r101_caffe_fpn_gn-head_dcn_2x8_1x_nus-mono3d_finetune_20210717_095645-8d806dc2.pth
+data_root: /home/wkx/work/cv/fcos3d_nuscenes/datasets/nuscenes_mini
+
+Attack setting:
+flip_pattern: per_pixel
+flips_per_image: 5000
+bit_mode: random
+seed: 0
+save_limit: 500
+
+Overall comparison:
+metric    clean       attack      delta(attack-clean)    relative_change
+NDS       0.330573    0.156280    -0.174293              -52.72%
+mAP       0.307631    0.098148    -0.209483              -68.09%
+mATE      0.779300    0.852600    +0.073300              +9.41%
+mASE      0.462600    0.570700    +0.108100              +23.37%
+mAOE      0.695200    0.921300    +0.226100              +32.52%
+mAVE      1.150300    1.212000    +0.061700              +5.36%
+mAAE      0.295400    0.583300    +0.287900              +97.46%
+
+Conclusion:
+After input bit-flip attack, FCOS3D performance drops clearly on nuScenes mini.
+NDS decreases from 0.330573 to 0.156280, down 52.72%.
+mAP decreases from 0.307631 to 0.098148, down 68.09%.
+Most error metrics increase after attack, especially mAAE, mAOE, and mASE.

@@ -1,0 +1,40 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments / editor state
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+.DS_Store
+
+# Datasets
+datasets/
+*.tgz
+*.tar
+*.zip
+*.pkl
+*.pickle
+*.bin
+*.png
+*.jpg
+*.pcd
+
+# Model weights / checkpoints
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Downloaded third-party dependency
+mmdetection3d-main/
+
+# Runtime outputs
+work_dirs/**/output_images/
+attack_input_bitflip/input_images/
